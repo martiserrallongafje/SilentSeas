@@ -45,3 +45,4 @@ public class PlayerController : MonoBehaviour
         FindAnyObjectByType<GameState>().OnShipDestroyed(this.gameObject);
     }
 }
+
