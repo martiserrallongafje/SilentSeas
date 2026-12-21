@@ -18,6 +18,9 @@ public class EnemyController : MonoBehaviour
 
     void Update()
     {
+        if (!player)
+            return;
+
         Vector2 toPlayer = player.transform.position - transform.position;
         Vector2 target = toPlayer.magnitude >= 6f ? toPlayer : Vector2.Perpendicular(toPlayer);
         float side = Mathf.Sign(Vector2.SignedAngle(transform.up, target));
@@ -33,6 +36,10 @@ public class EnemyController : MonoBehaviour
         while (true)
         {
             yield return new WaitForSeconds(seconds);
+
+            if (!player)
+                yield break;
+
             Vector2 toPlayer = player.transform.position - transform.position;
             float side = Mathf.Sign(Vector2.SignedAngle(transform.up, toPlayer));
             Fire(side * 90f);
